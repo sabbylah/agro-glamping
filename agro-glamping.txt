@@ -1,0 +1,1162 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agro-Glamping Farm Escape - Interactive Portal & Business Hub</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: {
+                            50: '#f2f8f5',
+                            100: '#e1efe8',
+                            200: '#c5dfd2',
+                            600: '#2d6a4f',
+                            700: '#1b4332',
+                            800: '#143224',
+                            900: '#0b1f15',
+                        },
+                        ambergold: {
+                            400: '#ffb703',
+                            500: '#fb8500',
+                            600: '#d46b08',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Canvas Confetti for booking success -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .serif-title {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2d6a4f;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1b4332;
+        }
+        .perspective-lg {
+            perspective: 1000px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden">
+
+    <!-- MODE SELECTOR BAR -->
+    <div class="bg-forest-900 text-white py-2 px-4 sticky top-0 z-50 shadow-md border-b border-forest-700">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-2">
+                <span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-forest-100">Interactive Project Showcase</span>
+            </div>
+            <div class="flex items-center gap-1 bg-forest-800 p-1 rounded-lg border border-forest-700 text-xs sm:text-sm">
+                <button id="btn-portal-mode" onclick="switchMode('portal')" class="px-3 py-1.5 rounded-md font-medium transition-all duration-200 bg-forest-600 text-white shadow-sm">
+                    ✨ Guest Website Portal
+                </button>
+                <button id="btn-proposal-mode" onclick="switchMode('proposal')" class="px-3 py-1.5 rounded-md font-medium transition-all duration-200 text-forest-300 hover:text-white">
+                    📊 Business Proposal & Dashboard
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN GUEST WEBSITE PORTAL -->
+    <div id="section-portal-view" class="transition-opacity duration-300">
+        <!-- HEADER / NAVIGATION -->
+        <header class="bg-white/90 backdrop-blur-md border-b border-slate-100 sticky top-[49px] z-40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex justify-between items-center">
+                <a href="#" class="flex items-center gap-2">
+                    <div class="bg-forest-600 text-white p-2 rounded-xl">
+                        <i data-lucide="tent" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="block text-lg font-extrabold text-forest-900 tracking-tight">AGRO-GLAMPING</span>
+                        <span class="block text-xs uppercase tracking-widest text-ambergold-500 font-bold">Farm Escape</span>
+                    </div>
+                </a>
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+                    <a href="#about" class="hover:text-forest-600 transition-colors">Our Concept</a>
+                    <a href="#location" class="hover:text-forest-600 transition-colors">Why Cameron?</a>
+                    <a href="#packages" class="hover:text-forest-600 transition-colors">Packages</a>
+                    <a href="#marketing-assets" class="hover:text-forest-600 transition-colors">Digital Gallery</a>
+                    <a href="#sustainability-impact" class="hover:text-forest-600 transition-colors">Sustainability</a>
+                </nav>
+                <div>
+                    <a href="#booking-calculator" class="bg-forest-600 hover:bg-forest-700 text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow-md shadow-forest-600/10 hover:shadow-forest-700/20 transition-all inline-flex items-center gap-2">
+                        <i data-lucide="calendar-days" class="w-4 h-4"></i> Book Your Escape
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- HERO SECTION (E-Banner Dynamic Adaptation) -->
+        <section class="relative bg-forest-900 text-white overflow-hidden py-24 sm:py-32">
+            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&q=80&w=1920')] bg-cover bg-center opacity-35 mix-blend-overlay"></div>
+            <div class="absolute -top-40 -right-40 w-80 h-80 bg-forest-600 rounded-full blur-3xl opacity-30"></div>
+            <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-ambergold-400 rounded-full blur-3xl opacity-10"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-ambergold-400/20 text-ambergold-400 border border-ambergold-400/30 mb-6 uppercase tracking-widest">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Cameron Highlands, Pahang, Malaysia
+                </span>
+                <h1 class="serif-title text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-none mb-6">
+                    Experience Nature <span class="text-ambergold-400 font-light italic block sm:inline">In Comfort.</span>
+                </h1>
+                <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-300 mb-10 leading-relaxed font-light">
+                    “Farm, Relax and Reconnect with Nature” — Dive into standard-setting glamping escapes built upon lush agricultural tradition. Strawberry harvesting, tea field tours, and star-lit BBQ campfires await.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="#booking-calculator" class="w-full sm:w-auto bg-ambergold-400 hover:bg-ambergold-500 text-forest-900 px-8 py-4 rounded-xl font-bold text-base shadow-lg shadow-ambergold-500/20 transition-all flex items-center justify-center gap-2">
+                        Reserve Your Tent <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#packages" class="w-full sm:w-auto bg-white/10 hover:bg-white/25 border border-white/25 text-white px-8 py-4 rounded-xl font-bold text-base transition-all flex items-center justify-center gap-2 backdrop-blur-sm">
+                        View Packages
+                    </a>
+                </div>
+
+                <!-- Live Feature Badges -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16 pt-12 border-t border-white/10">
+                    <div class="flex items-center gap-3 justify-center md:justify-start">
+                        <div class="bg-white/10 p-2.5 rounded-lg text-ambergold-400"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
+                        <span class="text-xs sm:text-sm font-semibold tracking-wide text-slate-200">Luxury Glamping Setup</span>
+                    </div>
+                    <div class="flex items-center gap-3 justify-center md:justify-start">
+                        <div class="bg-white/10 p-2.5 rounded-lg text-ambergold-400"><i data-lucide="flower" class="w-5 h-5"></i></div>
+                        <span class="text-xs sm:text-sm font-semibold tracking-wide text-slate-200">Agro-Tour Adventures</span>
+                    </div>
+                    <div class="flex items-center gap-3 justify-center md:justify-start">
+                        <div class="bg-white/10 p-2.5 rounded-lg text-ambergold-400"><i data-lucide="leaf" class="w-5 h-5"></i></div>
+                        <span class="text-xs sm:text-sm font-semibold tracking-wide text-slate-200">Sustainable Tourism</span>
+                    </div>
+                    <div class="flex items-center gap-3 justify-center md:justify-start">
+                        <div class="bg-white/10 p-2.5 rounded-lg text-ambergold-400"><i data-lucide="users" class="w-5 h-5"></i></div>
+                        <span class="text-xs sm:text-sm font-semibold tracking-wide text-slate-200">Local-Hiring Policy</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DESCRIPTION & HISTORY -->
+        <section id="about" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-7">
+                        <span class="text-xs font-bold text-forest-600 uppercase tracking-widest block mb-2">Authentic Concept</span>
+                        <h2 class="serif-title text-3xl sm:text-4xl font-extrabold text-forest-900 mb-6">
+                            Blending Modern Comfort with Pure Agricultural Magic
+                        </h2>
+                        <p class="text-slate-600 mb-6 leading-relaxed">
+                            <strong>Agro-Glamping Farm Escape</strong> isn't just an overnight stay—it's a portal back to the natural world. Developed specifically to capture the booming experiential demands of millennials, eco-conscious travelers, and families, our resort directly addresses the exhaustion of city life. 
+                        </p>
+                        <p class="text-slate-600 mb-8 leading-relaxed">
+                            By integrating elegant accommodations directly alongside live strawberry fields, tea estates, and local cultivation units in Cameron Highlands, visitors actively foster and participate in the local ecosystem while relaxing in unmatched, hotel-tier glamping spaces.
+                        </p>
+
+                        <!-- Target Market Pills -->
+                        <div class="mb-6">
+                            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Our Valued Target Segments</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-slate-100 hover:bg-forest-100 text-slate-700 hover:text-forest-700 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Millennials (25-40 Years)</span>
+                                <span class="bg-slate-100 hover:bg-forest-100 text-slate-700 hover:text-forest-700 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Eco-conscious Travelers</span>
+                                <span class="bg-slate-100 hover:bg-forest-100 text-slate-700 hover:text-forest-700 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">University Students</span>
+                                <span class="bg-slate-100 hover:bg-forest-100 text-slate-700 hover:text-forest-700 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Families & Young Professionals</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5">
+                        <div class="relative">
+                            <div class="absolute -inset-1.5 bg-gradient-to-tr from-forest-600 to-ambergold-400 rounded-3xl blur opacity-25"></div>
+                            <div class="relative bg-slate-900 rounded-2xl overflow-hidden aspect-square shadow-xl">
+                                <img src="https://images.unsplash.com/photo-1525253086316-d0c936c814f8?auto=format&fit=crop&q=80&w=800" alt="Glamping Tent Interior" class="w-full h-full object-cover opacity-85">
+                                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-forest-900 via-forest-900/40 to-transparent p-6 text-white">
+                                    <p class="serif-title text-xl font-bold">"Luxury under the highland stars"</p>
+                                    <span class="text-xs text-ambergold-400 font-semibold block mt-1">Authentic Eco-Escape</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHY CAMERON HIGHLANDS -->
+        <section id="location" class="py-20 bg-slate-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-xs font-bold text-forest-600 uppercase tracking-widest block mb-2">Prime Location</span>
+                    <h2 class="serif-title text-3xl sm:text-4xl font-extrabold text-forest-900 mb-4">
+                        Why Cameron Highlands, Pahang?
+                    </h2>
+                    <p class="text-slate-600">
+                        Strategically nested within Malaysia's pre-eminent highland agricultural hub, providing cool weather, historic tea plantations, and stunning mountain aesthetics.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Point 1 -->
+                    <div class="bg-white p-8 rounded-2xl border border-slate-200/50 hover:border-forest-600/20 transition-all shadow-sm hover:shadow-md flex flex-col justify-between">
+                        <div>
+                            <div class="bg-forest-100 text-forest-700 p-3 rounded-xl inline-block mb-6">
+                                <i data-lucide="thermometer-snowflake" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-forest-900 mb-3">Suitable Weather</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                High altitudes offer consistently cool climates (ranging 15°C – 24°C) perfectly ideal for camping-themed retreats year-round.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Point 2 -->
+                    <div class="bg-white p-8 rounded-2xl border border-slate-200/50 hover:border-forest-600/20 transition-all shadow-sm hover:shadow-md flex flex-col justify-between">
+                        <div>
+                            <div class="bg-forest-100 text-forest-700 p-3 rounded-xl inline-block mb-6">
+                                <i data-lucide="instagram" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-forest-900 mb-3">Instagram-Worthy Scenery</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Gorgeous sunrises, rolling green tea ridges, and sweeping mist valleys create an irresistible environment for visual content creators.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Point 3 -->
+                    <div class="bg-white p-8 rounded-2xl border border-slate-200/50 hover:border-forest-600/20 transition-all shadow-sm hover:shadow-md flex flex-col justify-between">
+                        <div>
+                            <div class="bg-forest-100 text-forest-700 p-3 rounded-xl inline-block mb-6">
+                                <i data-lucide="trees" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-forest-900 mb-3">Active Agro-Tourism Ecosystem</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Rich clusters of fruit orchards, vibrant vegetable nurseries, and boutique honeybee farms form reliable local partnership channels.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PACKAGES DIRECTORY -->
+        <section id="packages" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-xs font-bold text-forest-600 uppercase tracking-widest block mb-2">Our Offerings</span>
+                    <h2 class="serif-title text-3xl sm:text-4xl font-extrabold text-forest-900 mb-4">
+                        Curated Highlands Adventure Packages
+                    </h2>
+                    <p class="text-slate-600">
+                        Select a perfectly compiled agenda that balances high-end nature lodging with educational or recreational agricultural activities.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Package A -->
+                    <div class="border border-slate-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl hover:border-forest-500 transition-all duration-300 flex flex-col bg-white">
+                        <div class="relative h-56 bg-slate-200">
+                            <img src="https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&q=80&w=600" alt="Campfire Experience" class="w-full h-full object-cover">
+                            <div class="absolute top-4 right-4 bg-ambergold-400 text-forest-900 px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase">
+                                2 Days 1 Night
+                            </div>
+                        </div>
+                        <div class="p-8 flex-grow flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-2xl font-bold text-forest-900 mb-2">Weekend Farm Escape</h3>
+                                <div class="flex items-baseline gap-1 mb-6">
+                                    <span class="text-3xl font-extrabold text-forest-700">RM 299</span>
+                                    <span class="text-slate-400 text-sm">/ person</span>
+                                </div>
+                                <div class="border-t border-slate-100 pt-6 mb-6">
+                                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Key Activities:</h4>
+                                    <ul class="space-y-2.5 text-sm text-slate-600">
+                                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 flex-shrink-0"></i> Luxury glamping accommodation</li>
+                                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 flex-shrink-0"></i> Strawberry farm visit</li>
+                                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 flex-shrink-0"></i> Vegetable harvesting experience</li>
+                                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 flex-shrink-0"></i> Cozy campfire session</li>
+                                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 flex-shrink-0"></i> BBQ dinner & Morning walk</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <a href="#booking-calculator" onclick="preselectPackage('weekend')" class="block text-center bg-forest-600 hover:bg-forest-700 text-white font-bold py-3 px-6 rounded-xl text-sm transition-all shadow-md shadow-forest-600/5 hover:shadow-forest-700/20">
+                                Select This Package
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Package B -->
+                    <div class="border-2 border-forest-600 rounded-3xl overflow-hidden shadow-lg hover:shadow-xl relative flex flex-col bg-white scale-105 z-10">
+                        <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-forest-600 text-white text-[10px] font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full shadow-md">
+                            Best Value Retreat
+                        </div>
+                        <div class="relative h-56 bg-slate-200">
+                            <img src="https://images.unsplash.com/photo-1555899434-94d1368aa7af?auto=format&fit=crop&q=80&w=600" alt="Tea Plantation" class="w-full h-full object-cover">
+                            <div class="absolute top-4 right-4 bg-ambergold-400 text-forest-900 px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase">
+                                3 Days 2 Nights
+                            </div>
+                        </div>
+                        <div class="p-8 flex-grow flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-2xl font-bold text-forest-900 mb-2">Premium Glamping Retreat</h3>
+                                <div class="flex items-baseline gap-1 mb-6">
+                                    <span class="text-3xl font-extrabold text-forest-700">RM 499</span>
+                                    <span class="text-slate-400 text-sm">/ person</span>
+                                </div>
+                                <div class="border-t border-slate-100 pt-6 mb-6">
+                                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Key Activities:</h4>
+                                    <ul class="space-y-2.5 text-sm text-slate-600">
+                                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 flex-shrink-0"></i> Premium glamping tent</li>
+                                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 flex-shrink-0"></i> Deep Tea plantation tour</li>
+                                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 flex-shrink-0"></i> Strawberry picking & harvesting</li>
+                                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 flex-shrink-0"></i> Nature photography session</li>
+                                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 flex-shrink-0"></i> Campfire stories & cultural performances</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <a href="#booking-calculator" onclick="preselectPackage('premium')" class="block text-center bg-forest-600 hover:bg-forest-700 text-white font-bold py-3 px-6 rounded-xl text-sm transition-all shadow-md shadow-forest-600/5 hover:shadow-forest-700/20">
+                                Select This Package
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Package C -->
+                    <div class="border border-slate-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl hover:border-forest-500 transition-all duration-300 flex flex-col bg-white">
+                        <div class="relative h-56 bg-slate-200">
+                            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&q=80&w=600" alt="Educational Group Activity" class="w-full h-full object-cover">
+                            <div class="absolute top-4 right-4 bg-ambergold-400 text-forest-900 px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase">
+                                2 Days 1 Night
+                            </div>
+                        </div>
+                        <div class="p-8 flex-grow flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-2xl font-bold text-forest-900 mb-2">Student Eco Adventure</h3>
+                                <div class="flex items-baseline gap-1 mb-6">
+                                    <span class="text-3xl font-extrabold text-forest-700">RM 199</span>
+                                    <span class="text-slate-400 text-sm">/ student</span>
+                                </div>
+                                <div class="border-t border-slate-100 pt-6 mb-6">
+                                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Key Activities:</h4>
+                                    <ul class="space-y-2.5 text-sm text-slate-600">
+                                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 flex-shrink-0"></i> Shared educational lodging</li>
+                                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 flex-shrink-0"></i> Guided biology &amp; farm science tours</li>
+                                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 flex-shrink-0"></i> Sustainability practical workshops</li>
+                                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 flex-shrink-0"></i> Native Tree Planting Program</li>
+                                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 flex-shrink-0"></i> Eco exploration team challenges</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <a href="#booking-calculator" onclick="preselectPackage('student')" class="block text-center bg-forest-600 hover:bg-forest-700 text-white font-bold py-3 px-6 rounded-xl text-sm transition-all shadow-md shadow-forest-600/5 hover:shadow-forest-700/20">
+                                Select This Package
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIGITAL MARKETING & GALLERY HUB -->
+        <section id="marketing-assets" class="py-20 bg-slate-900 text-white relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-xs font-bold text-ambergold-400 uppercase tracking-widest block mb-2">Campaign Materials</span>
+                    <h2 class="serif-title text-3xl sm:text-4xl font-extrabold mb-4">
+                        Digital Marketing Showcase
+                    </h2>
+                    <p class="text-slate-400">
+                        View our interactive promotional tools tailored for social platforms, campus boards, and travel groups.
+                    </p>
+                </div>
+
+                <!-- Tabs for Assets -->
+                <div class="flex justify-center mb-10">
+                    <div class="inline-flex p-1 bg-slate-800 rounded-xl border border-slate-700">
+                        <button onclick="switchAsset('poster')" id="tab-asset-poster" class="px-5 py-2 rounded-lg text-sm font-semibold bg-forest-600 text-white transition-all">
+                            🖼️ Digital Poster
+                        </button>
+                        <button onclick="switchAsset('brochure')" id="tab-asset-brochure" class="px-5 py-2 rounded-lg text-sm font-semibold text-slate-400 hover:text-white transition-all">
+                            📖 Digital Brochure
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ASSET CONTENT CANVAS -->
+                <div class="flex justify-center items-center">
+                    <!-- E-Poster Canvas -->
+                    <div id="asset-poster" class="w-full max-w-lg bg-gradient-to-br from-forest-800 to-slate-950 p-8 rounded-3xl shadow-2xl border border-forest-600/30 flex flex-col justify-between min-h-[550px] relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-ambergold-500/10 rounded-full blur-2xl"></div>
+                        <div>
+                            <div class="flex justify-between items-start mb-6">
+                                <div>
+                                    <span class="text-[10px] font-bold text-ambergold-400 uppercase tracking-widest">Limited-Time Offer</span>
+                                    <h3 class="serif-title text-3xl font-bold tracking-tight text-white mt-1">AGRO-GLAMPING<br><span class="text-ambergold-400">FARM ESCAPE</span></h3>
+                                </div>
+                                <div class="bg-ambergold-400 text-slate-950 text-[10px] font-bold uppercase py-1 px-3.5 rounded-full shadow">
+                                    Special Promo
+                                </div>
+                            </div>
+                            <p class="text-sm text-slate-300 italic mb-8">"Escape the city and reconnect with nature!"</p>
+                            
+                            <!-- Features Check Grid -->
+                            <div class="grid grid-cols-2 gap-4 mb-8">
+                                <div class="flex items-center gap-2 text-sm text-slate-200">
+                                    <span class="text-emerald-400">✔</span> Luxury Glamping
+                                </div>
+                                <div class="flex items-center gap-2 text-sm text-slate-200">
+                                    <span class="text-emerald-400">✔</span> Strawberry Picking
+                                </div>
+                                <div class="flex items-center gap-2 text-sm text-slate-200">
+                                    <span class="text-emerald-400">✔</span> Farm Experience
+                                </div>
+                                <div class="flex items-center gap-2 text-sm text-slate-200">
+                                    <span class="text-emerald-400">✔</span> BBQ Night
+                                </div>
+                                <div class="flex items-center gap-2 text-sm text-slate-200">
+                                    <span class="text-emerald-400">✔</span> Campfire Activities
+                                </div>
+                                <div class="flex items-center gap-2 text-sm text-slate-200">
+                                    <span class="text-emerald-400">✔</span> Tea Plantation Tour
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-forest-900/80 border border-forest-600/40 p-4 rounded-2xl text-center">
+                            <span class="block text-ambergold-400 text-xs font-extrabold uppercase tracking-widest mb-1">📢 SPECIAL STUDENT DISCOUNT AVAILABLE</span>
+                            <span class="text-[11px] text-slate-300 block">Contact info@agroglampingescape.com for active packages.</span>
+                        </div>
+                    </div>
+
+                    <!-- E-Brochure (Hidden initially) -->
+                    <div id="asset-brochure" class="hidden w-full max-w-2xl bg-white text-slate-800 p-8 sm:p-10 rounded-3xl shadow-2xl border border-slate-200 grid grid-cols-1 md:grid-cols-12 gap-8">
+                        <div class="md:col-span-5 flex flex-col justify-between border-b md:border-b-0 md:border-r border-slate-100 pb-6 md:pb-0 md:pr-6">
+                            <div>
+                                <span class="bg-forest-100 text-forest-700 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider inline-block mb-4">Official Brochure</span>
+                                <h3 class="serif-title text-2xl font-bold text-forest-900 mb-2">Welcome to Agro-Glamping</h3>
+                                <p class="text-xs text-slate-500 leading-relaxed">Experience pristine Cameron Highlands farms paired with five-star wilderness hospitality.</p>
+                            </div>
+                            <div class="mt-6">
+                                <span class="block text-xs font-bold text-slate-400 uppercase mb-2">Connect Directly:</span>
+                                <p class="text-xs font-semibold text-slate-700">📧 info@agroglampingescape.com</p>
+                                <p class="text-xs font-semibold text-slate-700">📞 +60 12-3456789</p>
+                            </div>
+                        </div>
+                        <div class="md:col-span-7 flex flex-col justify-between">
+                            <div>
+                                <h4 class="text-sm font-bold text-forest-700 uppercase tracking-widest mb-4">Inside the Experience:</h4>
+                                <ul class="space-y-3 text-xs text-slate-600 mb-6">
+                                    <li class="flex items-start gap-2">🌱 <strong>Farm-to-Table Meals:</strong> Harvest your own fresh vegetables for your evening campfire hotpot.</li>
+                                    <li class="flex items-start gap-2">🍓 <strong>Premium Picking:</strong> Direct entry access to local private pesticide-free strawberry farm zones.</li>
+                                    <li class="flex items-start gap-2">🍵 <strong>Historic Estate Tour:</strong> Explore scenic, historical mountain ranges and tea properties with expert guides.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-slate-50 p-4 rounded-xl">
+                                <h5 class="text-xs font-bold text-slate-700 mb-1">Included in All Packages:</h5>
+                                <span class="text-[10px] text-slate-500 block">Modern structural tents, certified wilderness guides, safe farm gear, and all locally sourced meals.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOOKING ENGINE (Live Calculation Logic) -->
+        <section id="booking-calculator" class="py-20 bg-slate-50">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6">
+                <div class="bg-white rounded-3xl p-8 sm:p-12 shadow-xl border border-slate-200/60 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-forest-600/5 rounded-full blur-3xl"></div>
+                    <div class="text-center max-w-xl mx-auto mb-10">
+                        <span class="text-xs font-bold text-forest-600 uppercase tracking-widest block mb-2">Live Cost Calculator</span>
+                        <h2 class="serif-title text-3xl font-extrabold text-forest-900">Book Your Custom Retreat</h2>
+                        <p class="text-slate-500 text-sm mt-2">Adjust packages, guests, and dates below. See discounts apply instantly!</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Inputs -->
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Select Your Package</label>
+                                <select id="calc-package" onchange="performCalculation()" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm focus:ring-2 focus:ring-forest-500 outline-none">
+                                    <option value="weekend">Weekend Farm Escape (RM 299 / pax)</option>
+                                    <option value="premium">Premium Glamping Retreat (RM 499 / pax)</option>
+                                    <option value="student">Student Eco Adventure (RM 199 / pax)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Number of Guests</label>
+                                <input type="number" id="calc-pax" oninput="performCalculation()" value="1" min="1" max="100" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm focus:ring-2 focus:ring-forest-500 outline-none">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Promo Code / Tier Selection</label>
+                                <select id="calc-promo" onchange="performCalculation()" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm focus:ring-2 focus:ring-forest-500 outline-none">
+                                    <option value="none">Standard Pricing Model</option>
+                                    <option value="student">Student Special Discount (10% Off)</option>
+                                    <option value="early">Early Bird (30 Days Prior - 20% Off)</option>
+                                </select>
+                            </div>
+
+                            <!-- Discount notifications -->
+                            <div id="group-notice" class="hidden bg-emerald-50 text-emerald-800 p-3.5 rounded-xl border border-emerald-200 text-xs flex items-start gap-2">
+                                <span>🎉</span> <div><strong>Group Discount Active:</strong> Enjoy an extra 15% discount for groups of 5 or more!</div>
+                            </div>
+                        </div>
+
+                        <!-- Real-time Bill Breakdown -->
+                        <div class="bg-forest-50 border border-forest-100 p-6 rounded-2xl flex flex-col justify-between">
+                            <div>
+                                <h4 class="text-xs font-extrabold text-forest-900 uppercase tracking-widest border-b border-forest-100 pb-3 mb-4">Quote Summary</h4>
+                                <div class="space-y-3.5 text-sm">
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-500">Base Cost (<span id="out-rate">RM 299</span> × <span id="out-pax">1</span>):</span>
+                                        <span class="font-semibold text-slate-800" id="out-base">RM 299.00</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-500">Group Booking Discount (15%):</span>
+                                        <span class="font-semibold text-rose-600" id="out-group-disc">- RM 0.00</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-500">Promotional Discount:</span>
+                                        <span class="font-semibold text-rose-600" id="out-promo-disc">- RM 0.00</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="border-t border-forest-100/60 pt-4 mt-4">
+                                <div class="flex justify-between items-baseline mb-6">
+                                    <span class="text-sm font-bold text-forest-900 uppercase">Estimated Total:</span>
+                                    <span class="text-2xl sm:text-3xl font-extrabold text-forest-700" id="out-total">RM 299.00</span>
+                                </div>
+                                <button onclick="triggerReservationPass()" class="w-full bg-forest-600 hover:bg-forest-700 text-white font-bold py-3.5 px-6 rounded-xl text-sm transition-all shadow-md shadow-forest-600/10">
+                                    Generate Guest Entry Pass
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TICKET GENERATOR OUTPUT (Appears after button click) -->
+                <div id="booking-ticket" class="hidden mt-8 transition-all duration-300">
+                    <div class="bg-white border-2 border-dashed border-ambergold-500 rounded-3xl p-6 relative overflow-hidden shadow-md">
+                        <!-- Left stub decorator -->
+                        <div class="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 bg-slate-50 rounded-full border-r border-ambergold-500"></div>
+                        <div class="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 bg-slate-50 rounded-full border-l border-ambergold-500"></div>
+                        
+                        <div class="text-center border-b border-slate-100 pb-4 mb-4">
+                            <span class="text-xs font-bold text-ambergold-500 uppercase tracking-widest">Digital Entry Pass</span>
+                            <h3 class="serif-title text-xl font-bold text-forest-900 mt-1">AGRO-GLAMPING RESORT</h3>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 text-xs">
+                            <div>
+                                <span class="text-slate-400 uppercase tracking-wider block">Chosen Package</span>
+                                <strong class="text-slate-800 text-sm" id="ticket-package">-</strong>
+                            </div>
+                            <div>
+                                <span class="text-slate-400 uppercase tracking-wider block">Guest Capacity</span>
+                                <strong class="text-slate-800 text-sm" id="ticket-pax">-</strong>
+                            </div>
+                            <div>
+                                <span class="text-slate-400 uppercase tracking-wider block">Access Location</span>
+                                <strong class="text-slate-800 text-sm">Cameron Highlands, Pahang</strong>
+                            </div>
+                            <div>
+                                <span class="text-slate-400 uppercase tracking-wider block">Total Paid Status</span>
+                                <strong class="text-emerald-700 text-sm" id="ticket-price">RM -</strong>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col items-center">
+                            <!-- Simulated barcode -->
+                            <div class="h-10 w-2/3 bg-slate-200 rounded flex justify-around items-center text-slate-400 tracking-widest text-[9px]">
+                                ||||| | ||| |||| | | ||| |||| || ||| || |||
+                            </div>
+                            <span class="text-[9px] text-slate-400 mt-2">Bring this QR/Digital pass for seamless check-in handling.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUSTAINABILITY CHECKLIST -->
+        <section id="sustainability-impact" class="py-20 bg-slate-900 text-white relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-5">
+                        <span class="text-xs font-bold text-ambergold-400 uppercase tracking-widest block mb-2">Sustainable &amp; Ethical</span>
+                        <h2 class="serif-title text-3xl sm:text-4xl font-extrabold mb-6">
+                            Protecting the Beauty of Pahang
+                        </h2>
+                        <p class="text-slate-400 mb-6 leading-relaxed">
+                            Agro-Glamping Farm Escape implements real ecological protective measures. Our interactive tracker shows how our operations impact the region.
+                        </p>
+                        
+                        <!-- Real-time Scorecard Gauge -->
+                        <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-4">Sustainability Impact Score</h4>
+                            <div class="w-full bg-slate-700 rounded-full h-3 mb-2 overflow-hidden">
+                                <div id="eco-meter-bar" class="bg-gradient-to-r from-emerald-500 to-teal-400 h-3 rounded-full transition-all duration-500" style="width: 100%;"></div>
+                            </div>
+                            <div class="flex justify-between text-xs font-semibold text-slate-400">
+                                <span>Minimal Shield</span>
+                                <span class="text-emerald-400 font-bold" id="eco-meter-text">8 / 8 Active Initiatives</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:col-span-7">
+                        <div class="bg-slate-950 p-6 sm:p-10 rounded-3xl border border-slate-800">
+                            <h3 class="text-lg font-bold mb-6 flex items-center gap-2"><i data-lucide="shield-check" class="text-emerald-400"></i> Our 8 Core Green Protocols</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-900 border border-slate-800">
+                                    <input type="checkbox" checked onchange="updateEcoMeter()" class="eco-check mt-1 rounded text-emerald-600 focus:ring-emerald-500">
+                                    <div>
+                                        <strong class="text-sm block text-white">Plastic-Free Policy</strong>
+                                        <span class="text-[11px] text-slate-400">Zero single-use plastics anywhere onsite.</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-900 border border-slate-800">
+                                    <input type="checkbox" checked onchange="updateEcoMeter()" class="eco-check mt-1 rounded text-emerald-600 focus:ring-emerald-500">
+                                    <div>
+                                        <strong class="text-sm block text-white">Reusable Water Bottles</strong>
+                                        <span class="text-[11px] text-slate-400">Provided free of charge for guest walks.</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-900 border border-slate-800">
+                                    <input type="checkbox" checked onchange="updateEcoMeter()" class="eco-check mt-1 rounded text-emerald-600 focus:ring-emerald-500">
+                                    <div>
+                                        <strong class="text-sm block text-white">Compost Recycling</strong>
+                                        <span class="text-[11px] text-slate-400">Waste separation system directly returning nutrients back to soil.</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-900 border border-slate-800">
+                                    <input type="checkbox" checked onchange="updateEcoMeter()" class="eco-check mt-1 rounded text-emerald-600 focus:ring-emerald-500">
+                                    <div>
+                                        <strong class="text-sm block text-white">Local Farmer Support</strong>
+                                        <span class="text-[11px] text-slate-400">We source 100% of non-grown ingredients from local farms.</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-900 border border-slate-800">
+                                    <input type="checkbox" checked onchange="updateEcoMeter()" class="eco-check mt-1 rounded text-emerald-600 focus:ring-emerald-500">
+                                    <div>
+                                        <strong class="text-sm block text-white">Tree Planting Programs</strong>
+                                        <span class="text-[11px] text-slate-400">Guests plant physical seedlings during Student Eco stays.</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-900 border border-slate-800">
+                                    <input type="checkbox" checked onchange="updateEcoMeter()" class="eco-check mt-1 rounded text-emerald-600 focus:ring-emerald-500">
+                                    <div>
+                                        <strong class="text-sm block text-white">Eco-Friendly Soap</strong>
+                                        <span class="text-[11px] text-slate-400">Biodegradable washing products only.</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-900 border border-slate-800">
+                                    <input type="checkbox" checked onchange="updateEcoMeter()" class="eco-check mt-1 rounded text-emerald-600 focus:ring-emerald-500">
+                                    <div>
+                                        <strong class="text-sm block text-white">Energy-Saving Facilities</strong>
+                                        <span class="text-[11px] text-slate-400">High efficiency LED and solar-heated washrooms.</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-900 border border-slate-800">
+                                    <input type="checkbox" checked onchange="updateEcoMeter()" class="eco-check mt-1 rounded text-emerald-600 focus:ring-emerald-500">
+                                    <div>
+                                        <strong class="text-sm block text-white">Local Hiring Practices</strong>
+                                        <span class="text-[11px] text-slate-400">All coordinators, guides and cooks are local residents.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- BUSINESS PROPOSAL & INVESTOR DASHBOARD -->
+    <div id="section-proposal-view" class="hidden transition-opacity duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <!-- Header section of proposal -->
+            <div class="border-b border-slate-200 pb-8 mb-12 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <span class="bg-forest-100 text-forest-700 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider inline-block mb-2">Corporate Proposal Report</span>
+                    <h1 class="serif-title text-3xl sm:text-4xl font-extrabold text-forest-900">Agro-Glamping Farm Escape</h1>
+                    <p class="text-slate-500 text-sm mt-1">Executive Presentation Framework & Business Feasibility Analysis</p>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-xl p-4 flex items-center gap-3">
+                    <div class="bg-ambergold-400/20 text-ambergold-500 p-2.5 rounded-lg"><i data-lucide="award" class="w-6 h-6"></i></div>
+                    <div>
+                        <span class="text-[10px] uppercase font-bold text-slate-400 block">Competitive Advantage</span>
+                        <span class="text-sm font-bold text-forest-900">Sustainable High-Margin Model</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROPOSAL GRID -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <!-- Left Nav Checklist for Investor Pitch -->
+                <div class="lg:col-span-3 space-y-2">
+                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest pl-3 mb-3">Proposal Sections</h4>
+                    <button onclick="switchProposalTab('feasibility')" id="tab-p-feasibility" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold bg-forest-100 text-forest-800 flex items-center gap-2 transition-all">
+                        🎯 Business Feasibility & Target
+                    </button>
+                    <button onclick="switchProposalTab('org')" id="tab-p-org" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 flex items-center gap-2 transition-all">
+                        👥 Organizational Structure
+                    </button>
+                    <button onclick="switchProposalTab('marketing')" id="tab-p-marketing" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 flex items-center gap-2 transition-all">
+                        📈 Marketing Strategies
+                    </button>
+                    <button onclick="switchProposalTab('roadmap')" id="tab-p-roadmap" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 flex items-center gap-2 transition-all">
+                        🚀 Future Development Roadmap
+                    </button>
+                </div>
+
+                <!-- Interactive Proposal Content Window -->
+                <div class="lg:col-span-9 bg-white border border-slate-200/80 rounded-3xl p-8 shadow-sm">
+                    <!-- Tab: Feasibility -->
+                    <div id="proposal-tab-feasibility" class="space-y-6">
+                        <h2 class="serif-title text-2xl font-bold text-forest-900 border-b border-slate-100 pb-3">1. Business Feasibility & Target Market</h2>
+                        <p class="text-slate-600 leading-relaxed">
+                            Agro-tourism in Malaysia is showing unprecedented growth, with Cameron Highlands representing the ultimate hub for cold-climate retreats. Integrating luxury glamping ensures high Average Daily Rates (ADR) and robust profit margins.
+                        </p>
+                        
+                        <!-- Target Demographics breakdown -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+                            <div class="bg-slate-50 border border-slate-100 p-5 rounded-2xl">
+                                <span class="text-xs font-bold text-forest-600 uppercase">Primary Target</span>
+                                <h4 class="text-lg font-bold text-forest-900 mt-1">Millennials & Couples</h4>
+                                <p class="text-xs text-slate-500 mt-2">Driven by beautiful digital assets, aesthetics, and meaningful escapes over passive stays.</p>
+                            </div>
+                            <div class="bg-slate-50 border border-slate-100 p-5 rounded-2xl">
+                                <span class="text-xs font-bold text-forest-600 uppercase">Secondary Target</span>
+                                <h4 class="text-lg font-bold text-forest-900 mt-1">Families & Professionals</h4>
+                                <p class="text-xs text-slate-500 mt-2">Requires safety, comfort, guided children harvesting tasks, and high infrastructure accessibility.</p>
+                            </div>
+                            <div class="bg-slate-50 border border-slate-100 p-5 rounded-2xl">
+                                <span class="text-xs font-bold text-forest-600 uppercase">Strategic Target</span>
+                                <h4 class="text-lg font-bold text-forest-900 mt-1">Students & Academics</h4>
+                                <p class="text-xs text-slate-500 mt-2">Driven by mid-week volume, biological fieldwork, and collaborative educational discounts.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-amber-50/60 border border-amber-200 p-5 rounded-2xl mt-6">
+                            <h4 class="text-sm font-bold text-amber-900 mb-2">Location Justification Summary</h4>
+                            <ul class="space-y-2 text-xs text-amber-800">
+                                <li>• Famous tourism reputation ensures organic traffic without heavy independent acquisition overheads.</li>
+                                <li>• Abundance of experienced agrarian labor force lowers onboarding timelines.</li>
+                                <li>• Existing commercial logistics channels facilitate simplified food-to-table systems.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Org Chart (Visually rendered tree mapping the 14 employees) -->
+                    <div id="proposal-tab-org" class="hidden space-y-6">
+                        <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                            <h2 class="serif-title text-2xl font-bold text-forest-900">2. High-Efficiency Organizational Model</h2>
+                            <span class="bg-slate-100 text-slate-700 px-3 py-1 rounded-full text-xs font-bold">14 Staff Allocated</span>
+                        </div>
+                        <p class="text-slate-600 leading-relaxed text-sm">
+                            A streamlined 14-person structure designed to optimize visitor throughput, agricultural educational quality, and continuous glamping facility upkeep.
+                        </p>
+
+                        <!-- Tree Layout of Org Structure -->
+                        <div class="bg-slate-50 border border-slate-200/50 p-6 rounded-3xl space-y-6">
+                            <!-- Tier 1 -->
+                            <div class="flex justify-center">
+                                <div class="bg-forest-700 text-white p-4 rounded-2xl shadow text-center w-64 border border-forest-600">
+                                    <strong class="block text-sm">Founder / CEO</strong>
+                                    <span class="text-[10px] text-ambergold-400 font-semibold uppercase tracking-wider">Strategic Direction &amp; Vision</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Downward arrow -->
+                            <div class="flex justify-center -my-3">
+                                <div class="h-6 w-0.5 bg-slate-300"></div>
+                            </div>
+
+                            <!-- Tier 2 -->
+                            <div class="flex justify-center">
+                                <div class="bg-forest-600 text-white p-3.5 rounded-2xl shadow text-center w-60">
+                                    <strong class="block text-sm">Operations Manager</strong>
+                                    <span class="text-[10px] text-forest-100 uppercase font-semibold">Resort &amp; Farm Upkeep Management</span>
+                                </div>
+                            </div>
+
+                            <!-- Downward arrow -->
+                            <div class="flex justify-center -my-3">
+                                <div class="h-6 w-0.5 bg-slate-300"></div>
+                            </div>
+
+                            <!-- Tier 3: Support Executives -->
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div class="bg-white border border-slate-200 p-3 rounded-xl shadow-sm text-center">
+                                    <strong class="block text-xs font-bold text-slate-800">Marketing Executive</strong>
+                                    <span class="text-[9px] text-forest-600 font-semibold uppercase">Sales &amp; Social Outreach</span>
+                                </div>
+                                <div class="bg-white border border-slate-200 p-3 rounded-xl shadow-sm text-center">
+                                    <strong class="block text-xs font-bold text-slate-800">Finance Officer</strong>
+                                    <span class="text-[9px] text-forest-600 font-semibold uppercase">F&amp;B Procurement &amp; Payroll</span>
+                                </div>
+                                <div class="bg-white border border-slate-200 p-3 rounded-xl shadow-sm text-center">
+                                    <strong class="block text-xs font-bold text-slate-800">Human Resource Officer</strong>
+                                    <span class="text-[9px] text-forest-600 font-semibold uppercase">Onsite Safety &amp; Training</span>
+                                </div>
+                            </div>
+
+                            <!-- Downward arrow -->
+                            <div class="flex justify-center -my-3">
+                                <div class="h-6 w-0.5 bg-slate-300"></div>
+                            </div>
+
+                            <!-- Tier 4: Execution Coordinators -->
+                            <div class="flex justify-center">
+                                <div class="bg-ambergold-400 text-slate-950 p-3 rounded-xl shadow-sm text-center w-48 font-bold text-xs">
+                                    Tour Coordinator (2)
+                                </div>
+                            </div>
+
+                            <!-- Downward arrow -->
+                            <div class="flex justify-center -my-3">
+                                <div class="h-6 w-0.5 bg-slate-300"></div>
+                            </div>
+
+                            <!-- Tier 5: Ground Field Staff -->
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div class="bg-white border border-slate-200 p-3 rounded-xl shadow-sm text-center">
+                                    <strong class="block text-xs font-bold text-slate-800">Tour Guides (3)</strong>
+                                    <span class="text-[9px] text-slate-400">Agricultural Education</span>
+                                </div>
+                                <div class="bg-white border border-slate-200 p-3 rounded-xl shadow-sm text-center">
+                                    <strong class="block text-xs font-bold text-slate-800">Maintenance Staff (2)</strong>
+                                    <span class="text-[9px] text-slate-400">Structural Safety</span>
+                                </div>
+                                <div class="bg-white border border-slate-200 p-3 rounded-xl shadow-sm text-center">
+                                    <strong class="block text-xs font-bold text-slate-800">Customer Service Staff (2)</strong>
+                                    <span class="text-[9px] text-slate-400">Reception &amp; Catering</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Marketing -->
+                    <div id="proposal-tab-marketing" class="hidden space-y-6">
+                        <h2 class="serif-title text-2xl font-bold text-forest-900 border-b border-slate-100 pb-3">3. Modern Omnichannel Marketing &amp; Sales Strategy</h2>
+                        <p class="text-slate-600 leading-relaxed text-sm">
+                            We don't rely on expensive traditional advertisement layouts. Instead, we use a targeted social campaign pipeline to attract customers dynamically.
+                        </p>
+
+                        <div class="space-y-4">
+                            <div class="flex gap-4 p-4 rounded-xl bg-slate-50 border border-slate-100">
+                                <div class="bg-forest-600 text-white p-2.5 rounded-lg h-fit"><i data-lucide="instagram" class="w-5 h-5"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-sm">Social Media Focus (TikTok, IG, FB)</h4>
+                                    <p class="text-xs text-slate-500 mt-1">Short-form videos of strawberry harvesting, organic cooking prep, and campfire ambient sounds to go viral within regional eco-conscious groups.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-4 p-4 rounded-xl bg-slate-50 border border-slate-100">
+                                <div class="bg-forest-600 text-white p-2.5 rounded-lg h-fit"><i data-lucide="sparkles" class="w-5 h-5"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-sm">Micro-Influencer Partnerships</h4>
+                                    <p class="text-xs text-slate-500 mt-1">Inviting local travel vloggers for complimentary weekend escapes in exchange for rich imagery content and link referral strategies.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-4 p-4 rounded-xl bg-slate-50 border border-slate-100">
+                                <div class="bg-forest-600 text-white p-2.5 rounded-lg h-fit"><i data-lucide="graduation-cap" class="w-5 h-5"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-sm">Educational Mid-Week Pipeline</h4>
+                                    <p class="text-xs text-slate-500 mt-1">Promotional packs directly pushed to university clubs, forestry departments, and high school academic trip organizers.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Roadmap -->
+                    <div id="proposal-tab-roadmap" class="hidden space-y-6">
+                        <h2 class="serif-title text-2xl font-bold text-forest-900 border-b border-slate-100 pb-3">4. Strategic Future Expansion Roadmap</h2>
+                        <p class="text-slate-600 leading-relaxed text-sm">
+                            Our primary goal is stabilizing our Cameron Highlands base within the first 24 months, followed by key scaling initiatives across high-yield destinations.
+                        </p>
+
+                        <!-- Timeline -->
+                        <div class="space-y-8 relative before:absolute before:inset-0 before:left-3.5 before:bg-slate-200 before:w-0.5 pl-8 mt-6">
+                            <!-- Phase 1 -->
+                            <div class="relative">
+                                <div class="absolute -left-8 top-1 bg-forest-600 text-white h-6 w-6 rounded-full flex items-center justify-center text-xs font-bold shadow">1</div>
+                                <h4 class="font-bold text-slate-800 text-sm">Stabilization &amp; Operational Mastery</h4>
+                                <span class="text-[10px] text-forest-600 font-bold block">Months 1 - 12</span>
+                                <p class="text-xs text-slate-500 mt-1">Establishing high-yield agreements with local fruit producers, securing early-bird volume bookings, and solidifying direct organic supply lines.</p>
+                            </div>
+
+                            <!-- Phase 2 -->
+                            <div class="relative">
+                                <div class="absolute -left-8 top-1 bg-forest-600 text-white h-6 w-6 rounded-full flex items-center justify-center text-xs font-bold shadow">2</div>
+                                <h4 class="font-bold text-slate-800 text-sm">Wellness Retreats Integration &amp; Tech Launch</h4>
+                                <span class="text-[10px] text-forest-600 font-bold block">Months 13 - 24</span>
+                                <p class="text-xs text-slate-500 mt-1">Introducing premium yoga modules, bespoke eco-wellness guides, and building a streamlined proprietary booking app framework.</p>
+                            </div>
+
+                            <!-- Phase 3 -->
+                            <div class="relative">
+                                <div class="absolute -left-8 top-1 bg-ambergold-500 text-slate-950 h-6 w-6 rounded-full flex items-center justify-center text-xs font-bold shadow">3</div>
+                                <h4 class="font-bold text-slate-800 text-sm">Expansion to Kundasang, Sabah</h4>
+                                <span class="text-[10px] text-ambergold-600 font-bold block">Year 3 onwards</span>
+                                <p class="text-xs text-slate-500 mt-1">Replicating our successful model within Sabah's scenic highland environments, partnering with regional cooperatives to expand our geographic reach.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 text-white py-16 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="md:col-span-2">
+                <div class="flex items-center gap-2 mb-4">
+                    <div class="bg-forest-600 text-white p-2 rounded-xl">
+                        <i data-lucide="tent" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight">Agro-Glamping Farm Escape</span>
+                </div>
+                <p class="text-xs text-slate-500 max-w-sm leading-relaxed mb-4">
+                    An innovative eco-tourism framework combining high-end rustic wilderness cabins with productive highlands agricultural education inside Malaysia.
+                </p>
+                <p class="text-xs text-slate-400">
+                    Tagline: <strong class="text-ambergold-400">“Farm, Relax and Reconnect with Nature”</strong>
+                </p>
+            </div>
+            <div>
+                <h4 class="text-sm font-bold text-slate-300 mb-4">Available Packages</h4>
+                <ul class="space-y-2 text-xs text-slate-400">
+                    <li><a href="#packages" onclick="preselectPackage('weekend')" class="hover:text-white transition-colors">Weekend Farm Escape</a></li>
+                    <li><a href="#packages" onclick="preselectPackage('premium')" class="hover:text-white transition-colors">Premium Glamping Retreat</a></li>
+                    <li><a href="#packages" onclick="preselectPackage('student')" class="hover:text-white transition-colors">Student Eco Adventure</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-sm font-bold text-slate-300 mb-4">Business Information</h4>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Corporate Development Division<br>
+                    Cameron Highlands, Pahang, Malaysia<br>
+                    📧 info@agroglampingescape.com
+                </p>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 mt-8 border-t border-slate-900 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+            <p>&copy; 2026 Agro-Glamping Farm Escape Ltd. Built with ecological preservation standards.</p>
+            <div class="flex gap-4">
+                <a href="#" class="hover:text-white">Privacy Protocol</a>
+                <a href="#" class="hover:text-white">Local Farm Pact</a>
+                <a href="#" class="hover:text-white">CSR Charter</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE CODE ENGINE -->
+    <script>
+        // Initiate Lucide Icons
+        lucide.createIcons();
+
+        // Dual-Mode Switching Mechanism
+        function switchMode(targetMode) {
+            const portalBtn = document.getElementById('btn-portal-mode');
+            const proposalBtn = document.getElementById('btn-proposal-mode');
+            const portalSection = document.getElementById('section-portal-view');
+            const proposalSection = document.getElementById('section-proposal-view');
+
+            if (targetMode === 'portal') {
+                // UI styles
+                portalBtn.className = "px-3 py-1.5 rounded-md font-medium transition-all duration-200 bg-forest-600 text-white shadow-sm";
+                proposalBtn.className = "px-3 py-1.5 rounded-md font-medium transition-all duration-200 text-forest-300 hover:text-white";
+                // Page elements
+                portalSection.classList.remove('hidden');
+                proposalSection.classList.add('hidden');
+            } else {
+                // UI styles
+                portalBtn.className = "px-3 py-1.5 rounded-md font-medium transition-all duration-200 text-forest-300 hover:text-white";
+                proposalBtn.className = "px-3 py-1.5 rounded-md font-medium transition-all duration-200 bg-forest-600 text-white shadow-sm";
+                // Page elements
+                portalSection.classList.add('hidden');
+                proposalSection.classList.remove('hidden');
+            }
+        }
+
+        // Pre-select package from other links
+        function preselectPackage(packageId) {
+            const selectEl = document.getElementById('calc-package');
+            if (selectEl) {
+                selectEl.value = packageId;
+                performCalculation();
+            }
+        }
+
+        // Live Cost Estimation Logic
+        function performCalculation() {
+            const packageId = document.getElementById('calc-package').value;
+            const paxCountInput = document.getElementById('calc-pax');
+            let paxCount = parseInt(paxCountInput.value) || 1;
+            
+            // Boundary checks
+            if (paxCount < 1) {
+                paxCount = 1;
+                paxCountInput.value = 1;
+            }
+
+            // Standard Rate Map
+            const rates = {
+                weekend: 299,
+                premium: 499,
+                student: 199
+            };
+
+            const rate = rates[packageId];
+            const baseCost = rate * paxCount;
+
+            // Discount calculations
+            let groupDiscount = 0;
+            const groupNotice = document.getElementById('group-notice');
+            if (paxCount >= 5) {
+                groupDiscount = baseCost * 0.15; // 15% discount for 5 or more
+                groupNotice.classList.remove('hidden');
+            } else {
+                groupNotice.classList.add('hidden');
+            }
+
+            const promoType = document.getElementById('calc-promo').value;
+            let promoRate = 0;
+            if (promoType === 'student') {
+                promoRate = 0.10; // 10%
+            } else if (promoType === 'early') {
+                promoRate = 0.20; // 20%
+            }
+
+            const baseRemaining = baseCost - groupDiscount;
+            const promoDiscount = baseRemaining * promoRate;
+            const finalTotal = baseRemaining - promoDiscount;
+
+            // Update UI elements
+            document.getElementById('out-rate').innerText = `RM ${rate}`;
+            document.getElementById('out-pax').innerText = paxCount;
+            document.getElementById('out-base').innerText = `RM ${baseCost.toFixed(2)}`;
+            document.getElementById('out-group-disc').innerText = `- RM ${groupDiscount.toFixed(2)}`;
+            document.getElementById('out-promo-disc').innerText = `- RM ${promoDiscount.toFixed(2)}`;
+            document.getElementById('out-total').innerText = `RM ${finalTotal.toFixed(2)}`;
+
+            // Retain calculated parameters in system memory
+            window.lastTotal = finalTotal;
+            window.lastPackage = packageId;
+            window.lastPax = paxCount;
+        }
+
+        // Ticket Generation Success Event
+        function triggerReservationPass() {
+            // Trigger beautiful canvas confetti
+            confetti({
+                particleCount: 80,
+                spread: 60,
+                origin: { y: 0.8 },
+                colors: ['#2d6a4f', '#ffb703', '#ffffff']
+            });
+
+            // Update Ticket Element properties
+            const packageNames = {
+                weekend: "Weekend Farm Escape (2D1N)",
+                premium: "Premium Glamping Retreat (3D2N)",
+                student: "Student Eco Adventure (2D1N)"
+            };
+
+            document.getElementById('ticket-package').innerText = packageNames[window.lastPackage || 'weekend'];
+            document.getElementById('ticket-pax').innerText = `${window.lastPax || 1} Guests Authorized`;
+            document.getElementById('ticket-price').innerText = `RM ${(window.lastTotal || 299).toFixed(2)}`;
+
+            const ticketContainer = document.getElementById('booking-ticket');
+            ticketContainer.classList.remove('hidden');
+            ticketContainer.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Digital Marketing Gallery Tab Switch
+        function switchAsset(assetId) {
+            const btnPoster = document.getElementById('tab-asset-poster');
+            const btnBrochure = document.getElementById('tab-asset-brochure');
+            const elPoster = document.getElementById('asset-poster');
+            const elBrochure = document.getElementById('asset-brochure');
+
+            if (assetId === 'poster') {
+                btnPoster.className = "px-5 py-2 rounded-lg text-sm font-semibold bg-forest-600 text-white transition-all";
+                btnBrochure.className = "px-5 py-2 rounded-lg text-sm font-semibold text-slate-400 hover:text-white transition-all";
+                elPoster.classList.remove('hidden');
+                elBrochure.classList.add('hidden');
+            } else {
+                btnPoster.className = "px-5 py-2 rounded-lg text-sm font-semibold text-slate-400 hover:text-white transition-all";
+                btnBrochure.className = "px-5 py-2 rounded-lg text-sm font-semibold bg-forest-600 text-white transition-all";
+                elPoster.classList.add('hidden');
+                elBrochure.classList.remove('hidden');
+            }
+        }
+
+        // Sustainability Scorecard Indicator Logic
+        function updateEcoMeter() {
+            const checkboxes = document.querySelectorAll('.eco-check');
+            let activeCount = 0;
+            checkboxes.forEach(chk => {
+                if (chk.checked) activeCount++;
+            });
+
+            const percentage = (activeCount / checkboxes.length) * 100;
+            const meterBar = document.getElementById('eco-meter-bar');
+            const meterText = document.getElementById('eco-meter-text');
+
+            meterBar.style.width = `${percentage}%`;
+            meterText.innerText = `${activeCount} / ${checkboxes.length} Active Initiatives`;
+
+            if (percentage === 100) {
+                meterText.className = "text-emerald-400 font-bold";
+            } else if (percentage >= 50) {
+                meterText.className = "text-ambergold-400 font-bold";
+            } else {
+                meterText.className = "text-rose-500 font-bold";
+            }
+        }
+
+        // Business Proposal Tab Layout Controls
+        function switchProposalTab(tabId) {
+            const tabs = ['feasibility', 'org', 'marketing', 'roadmap'];
+            tabs.forEach(t => {
+                const button = document.getElementById(`tab-p-${t}`);
+                const element = document.getElementById(`proposal-tab-${t}`);
+                
+                if (t === tabId) {
+                    button.className = "w-full text-left px-4 py-3 rounded-xl text-sm font-semibold bg-forest-100 text-forest-800 flex items-center gap-2 transition-all";
+                    element.classList.remove('hidden');
+                } else {
+                    button.className = "w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 flex items-center gap-2 transition-all";
+                    element.classList.add('hidden');
+                }
+            });
+        }
+
+        // Initialize Calculation once on page load
+        performCalculation();
+    </script>
+</body>
+</html>
+
+```
